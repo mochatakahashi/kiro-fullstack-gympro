@@ -165,9 +165,10 @@ export default async function DashboardPage() {
                           </span>
                         </div>
                         <span className="text-xs text-gray-400">
-                          {new Date(ci.checked_in_at).toLocaleDateString(undefined, {
+                          {new Date(ci.checked_in_at).toLocaleString(undefined, {
                             month: "short",
                             day: "numeric",
+                            year: "numeric",
                             hour: "2-digit",
                             minute: "2-digit",
                           })}

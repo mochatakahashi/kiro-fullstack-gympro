@@ -23,7 +23,7 @@ export default async function AdminPage() {
     redirect("/dashboard");
   }
 
-  // Fetch all check-ins with user info (admin can see all via RLS)
+  // Fetch all check-ins with member_name and user info
   const { data: allCheckIns } = await supabase
     .from("check_ins")
     .select("*, profile:profiles(full_name, email, role)")
@@ -68,9 +68,14 @@ export default async function AdminPage() {
               Admin
             </span>
           </div>
-          <Link href="/dashboard" className="btn-secondary text-sm">
-            ← Dashboard
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/admin/kiosk" className="btn-primary text-sm">
+              Kiosk Check-In
+            </Link>
+            <Link href="/dashboard" className="btn-secondary text-sm">
+              ← Dashboard
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -117,49 +122,65 @@ export default async function AdminPage() {
               <table className="w-full text-left text-sm">
                 <thead className="border-b border-gray-100 bg-gray-50/50">
                   <tr>
-                    <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Member</th>
+                    <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Name</th>
                     <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Zone</th>
-                    <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Role</th>
+                    <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Date</th>
                     <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Time</th>
+                    <th className="px-4 py-3 text-xs font-semibold text-gray-500 uppercase">Source</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
-                  {allCheckIns.map((ci) => (
-                    <tr key={ci.id} className="hover:bg-gray-50/50">
-                      <td className="px-4 py-3">
-                        <p className="font-medium text-gray-900">
-                          {(ci as any).profile?.full_name || "Unknown"}
-                        </p>
-                        <p className="text-xs text-gray-400">
-                          {(ci as any).profile?.email}
-                        </p>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
-                          ci.zone === "vip_floor"
-                            ? "bg-amber-50 text-amber-700"
-                            : ci.zone === "boxing"
-                            ? "bg-red-50 text-red-700"
-                            : "bg-primary-50 text-primary-700"
-                        }`}>
-                          {ci.zone.replace(/_/g, " ")}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3">
-                        <span className="capitalize text-xs text-gray-600">
-                          {(ci as any).profile?.role}
-                        </span>
-                      </td>
-                      <td className="px-4 py-3 text-xs text-gray-500">
-                        {new Date(ci.checked_in_at).toLocaleString(undefined, {
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </td>
-                    </tr>
-                  ))}
+                  {allCheckIns.map((ci) => {
+                    const checkinDate = new Date(ci.checked_in_at);
+                    const displayName = ci.member_name || (ci as any).profile?.full_name || "Unknown";
+                    const isKiosk = ci.member_name && (ci as any).profile?.role === "admin";
+
+                    return (
+                      <tr key={ci.id} className="hover:bg-gray-50/50">
+                        <td className="px-4 py-3">
+                          <p className="font-medium text-gray-900">{displayName}</p>
+                          {!isKiosk && (ci as any).profile?.email && (
+                            <p className="text-xs text-gray-400">{(ci as any).profile.email}</p>
+                          )}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${
+                            ci.zone === "vip_floor"
+                              ? "bg-amber-50 text-amber-700"
+                              : ci.zone === "boxing"
+                              ? "bg-red-50 text-red-700"
+                              : "bg-primary-50 text-primary-700"
+                          }`}>
+                            {ci.zone.replace(/_/g, " ")}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-xs text-gray-600">
+                          {checkinDate.toLocaleDateString(undefined, {
+                            weekday: "short",
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
+                        </td>
+                        <td className="px-4 py-3 text-xs text-gray-600 font-mono">
+                          {checkinDate.toLocaleTimeString(undefined, {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            second: "2-digit",
+                          })}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${
+                            isKiosk
+                              ? "bg-blue-50 text-blue-700"
+                              : "bg-gray-50 text-gray-600"
+                          }`}>
+                            {isKiosk ? "Kiosk" : "Self"}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
