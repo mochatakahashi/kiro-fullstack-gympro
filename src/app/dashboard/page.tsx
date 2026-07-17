@@ -89,12 +89,6 @@ export default async function DashboardPage() {
                       Membership plans can only be availed at the gym front desk.
                       Visit us to choose Basic or VIP and start checking in.
                     </p>
-                    <Link
-                      href="/plans"
-                      className="mt-4 inline-flex items-center justify-center rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-primary-700 shadow-sm hover:bg-primary-50 transition-colors"
-                    >
-                      Preview Plans →
-                    </Link>
                   </div>
                   <div className="absolute -bottom-8 -right-8 h-40 w-40 rounded-full bg-primary-500/30 blur-2xl" aria-hidden="true" />
                 </div>

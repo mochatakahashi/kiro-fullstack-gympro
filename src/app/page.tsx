@@ -41,8 +41,8 @@ export default function HomePage() {
                 <Link href="/register" className="btn-primary px-8 py-3.5 text-base">
                   Get Started Free
                 </Link>
-                <Link href="/plans" className="btn-secondary px-8 py-3.5 text-base">
-                  View Plans
+                <Link href="/login" className="btn-secondary px-8 py-3.5 text-base">
+                  Sign In
                 </Link>
               </div>
 
@@ -132,94 +132,6 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Plans Preview */}
-        <section className="bg-gray-50 py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary-600">
-                Pricing
-              </p>
-              <h2 className="mt-2 section-heading">
-                Simple, transparent pricing
-              </h2>
-              <p className="mt-4 text-base text-gray-600 sm:text-lg">
-                Two plans, no hidden fees. Upgrade or downgrade anytime.
-              </p>
-            </div>
-
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl lg:gap-8">
-              {/* Basic Plan */}
-              <div className="card flex flex-col">
-                <h3 className="text-lg font-semibold text-gray-900">Basic</h3>
-                <p className="mt-1 text-sm text-gray-500">For regular gym-goers</p>
-                <p className="mt-4">
-                  <span className="text-4xl font-bold text-gray-900">$29</span>
-                  <span className="text-sm text-gray-500">/month</span>
-                </p>
-                <ul className="mt-6 flex-1 space-y-3" role="list">
-                  {[
-                    "Full main floor access",
-                    "Standard gym equipment",
-                    "Regular operating hours",
-                    "QR code check-in",
-                    "Profile & history dashboard",
-                  ].map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm text-gray-600">
-                      <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/register?plan=basic" className="btn-secondary mt-8 w-full justify-center">
-                  Start with Basic
-                </Link>
-              </div>
-
-              {/* VIP Plan */}
-              <div className="card relative flex flex-col border-primary-200 ring-2 ring-primary-100">
-                <div className="absolute -top-3 right-6">
-                  <span className="badge-vip text-xs">Most Popular</span>
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900">VIP</h3>
-                <p className="mt-1 text-sm text-gray-500">For serious athletes</p>
-                <p className="mt-4">
-                  <span className="text-4xl font-bold text-gray-900">$59</span>
-                  <span className="text-sm text-gray-500">/month</span>
-                </p>
-                <ul className="mt-6 flex-1 space-y-3" role="list">
-                  {[
-                    "Everything in Basic",
-                    "Exclusive VIP floor",
-                    "Boxing facilities",
-                    "Personal coach booking",
-                    "Priority equipment",
-                    "Extended hours",
-                  ].map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm text-gray-600">
-                      <svg className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/register?plan=vip" className="btn-primary mt-8 w-full justify-center">
-                  Go VIP
-                </Link>
-              </div>
-            </div>
-
-            <p className="mt-6 text-center text-sm text-gray-500">
-              Students get 15% off any plan.{" "}
-              <Link href="/register" className="text-primary-600 hover:underline">
-                Verify during checkout →
-              </Link>
-            </p>
           </div>
         </section>
 

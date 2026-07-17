@@ -35,13 +35,13 @@ export default function Footer() {
             <h3 className="text-sm font-semibold text-gray-900">Product</h3>
             <ul className="mt-3 space-y-2">
               <li>
-                <Link href="/plans" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
-                  Plans & Pricing
+                <Link href="/register" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                  Get Started
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
-                  Get Started
+                <Link href="/login" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                  Sign In
                 </Link>
               </li>
             </ul>

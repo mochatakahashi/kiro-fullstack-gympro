@@ -36,12 +36,6 @@ export default function Navbar({ isLoggedIn = false, userEmail }: NavbarProps) {
 
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-1 md:flex">
-          <Link
-            href="/plans"
-            className="rounded-lg px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors"
-          >
-            Plans
-          </Link>
           {isLoggedIn ? (
             <>
               <Link
@@ -95,13 +89,6 @@ export default function Navbar({ isLoggedIn = false, userEmail }: NavbarProps) {
       {mobileMenuOpen && (
         <div className="border-t border-gray-100 bg-white px-4 pb-4 pt-2 md:hidden">
           <div className="flex flex-col gap-1">
-            <Link
-              href="/plans"
-              className="rounded-lg px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Plans & Pricing
-            </Link>
             {isLoggedIn ? (
               <>
                 <Link
